@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Crédito | Fale com Ana Caroline</title>
+<meta name="description" content="Antecipação do FGTS, crédito consignado CLT e empréstimo com base na conta de luz. Simule pelo WhatsApp com Ana Caroline.">
+
+<style>
+  :root{
+    --ink:#0e1f1a;
+    --paper:#f6f4ee;
+    --panel:#ffffff;
+    --deep:#0c3b2e;
+    --deep-2:#124d3c;
+    --gold:#c98a2c;
+    --gold-soft:#f2ddb0;
+    --line:#e2ddce;
+    --muted:#5c6a62;
+    --wa:#22b25c;
+    --radius:16px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Georgia', 'Times New Roman', serif;
+    background:var(--paper);
+    color:var(--ink);
+  }
+
+  body, input, button{font-family: 'Iowan Old Style','Palatino Linotype',Georgia,serif;}
+
+  .sans{font-family:'Helvetica Neue',Arial,sans-serif;}
+
+  a{text-decoration:none;color:inherit;}
+
+  .wrap{width:min(1140px,92%);margin:0 auto;}
+
+  img{max-width:100%;display:block;}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .header-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{
+    font-size:20px;font-weight:700;letter-spacing:.3px;color:var(--deep);
+  }
+  .brand span{color:var(--gold);}
+  nav{display:flex;gap:22px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--deep);}
+  nav a{opacity:.8;transition:.2s;}
+  nav a:hover{opacity:1;}
+  .header-cta{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    background:var(--wa);color:#fff;padding:10px 18px;border-radius:30px;
+    font-size:14px;font-weight:700;
+  }
+  .nav-toggle{display:none;}
+
+  /* HERO */
+  .hero{
+    padding:70px 0 60px;
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(201,138,44,.12), transparent 60%),
+      linear-gradient(180deg, var(--paper) 0%, #efe9d8 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;}
+  .eyebrow{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--deep-2);font-weight:700;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);display:inline-block;}
+  .hero h1{
+    font-size:clamp(34px,4.6vw,54px);
+    line-height:1.08;
+    letter-spacing:-.5px;
+    color:var(--deep);
+    margin-bottom:20px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:17px;line-height:1.65;color:var(--muted);
+    max-width:480px;margin-bottom:30px;
+  }
+  .btn{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--wa);color:#fff;
+    padding:16px 26px;border-radius:12px;
+    font-weight:700;font-size:15.5px;
+    box-shadow:0 14px 30px rgba(34,178,92,.28);
+    transition:.2s;
+    border:none;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);background:#1c9c4d;}
+  .btn-outline{
+    background:transparent;color:var(--deep);
+    border:1.5px solid var(--deep);
+    box-shadow:none;
+  }
+  .btn-outline:hover{background:var(--deep);color:#fff;}
+  .hero-note{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:12.5px;color:var(--muted);margin-top:14px;
+  }
+
+  .hero-card{
+    background:var(--deep);
+    border-radius:22px;
+    padding:34px;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-card::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(400px 200px at 100% 0%, rgba(201,138,44,.35), transparent 70%);
+  }
+  .hero-card h3{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px;position:relative;}
+  .service-mini{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);
+    font-family:'Helvetica Neue',Arial,sans-serif;position:relative;
+  }
+  .service-mini:last-child{border-bottom:none;}
+  .service-mini b{font-weight:700;font-size:15px;}
+  .service-mini span{font-size:12.5px;color:rgba(255,255,255,.65);}
+
+  /* SERVICES */
+  .services{padding:90px 0;}
+  .section-head{max-width:640px;margin:0 auto 50px;text-align:center;}
+  .section-head .eyebrow{justify-content:center;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);color:var(--deep);margin-bottom:12px;letter-spacing:-.3px;}
+  .section-head p{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--muted);font-size:16px;}
+
+  .service-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .service-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px 28px;
+    display:flex;flex-direction:column;
+    scroll-margin-top:90px;
+  }
+  .service-tag{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin-bottom:14px;
+  }
+  .service-card h3{font-size:24px;color:var(--deep);margin-bottom:10px;}
+  .service-card p{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--muted);font-size:14.5px;line-height:1.6;margin-bottom:18px;flex-grow:1;}
+  .service-card .btn{width:100%;justify-content:center;}
+  .service-card .btn-outline{margin-top:10px;font-size:14px;padding:12px 20px;}
+
+  /* HOW IT WORKS */
+  .how{background:var(--deep);color:#fff;padding:90px 0;}
+  .how .section-head h2, .how .section-head p{color:#fff;}
+  .how .section-head p{color:rgba(255,255,255,.7);}
+  .how .eyebrow{color:var(--gold-soft);}
+  .how .eyebrow::before{background:var(--gold-soft);}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-bottom:40px;}
+  .step{padding:10px;}
+  .step-num{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:13px;color:var(--gold-soft);font-weight:700;letter-spacing:1px;margin-bottom:10px;
+  }
+  .step h4{font-size:20px;margin-bottom:8px;}
+  .step p{font-family:'Helvetica Neue',Arial,sans-serif;color:rgba(255,255,255,.68);font-size:14.5px;line-height:1.6;}
+  .how-cta{text-align:center;}
+
+  /* TESTIMONIALS */
+  .testimonials{padding:90px 0;background:#efe9d8;}
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .test-card{
+    background:var(--panel);border-radius:var(--radius);padding:28px;border:1px solid var(--line);
+  }
+  .stars{color:var(--gold);font-size:16px;margin-bottom:14px;letter-spacing:2px;}
+  .test-card p{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--muted);font-size:14.5px;line-height:1.6;margin-bottom:16px;font-style:italic;}
+  .test-client{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:13.5px;color:var(--deep);}
+
+  /* DISCLOSURES */
+  .disclosures{padding:70px 0;}
+  .disc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .disc-card{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    background:#fbf6e8;border:1px solid var(--gold-soft);
+    border-radius:12px;padding:20px 22px;font-size:13px;color:#4f4523;line-height:1.6;
+  }
+  .disc-card strong{display:block;color:#3a3319;margin-bottom:6px;font-size:13.5px;}
+
+  /* CTA */
+  .cta{padding:90px 0;background:var(--gold);color:var(--deep);text-align:center;}
+  .cta h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px;}
+  .cta p{font-family:'Helvetica Neue',Arial,sans-serif;max-width:560px;margin:0 auto 30px;font-size:16px;opacity:.85;}
+  .cta .btn{background:var(--deep);color:#fff;box-shadow:none;}
+  .cta .btn:hover{background:#0a2e23;}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#a7b3ac;padding:40px 0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;}
+  footer p{margin-bottom:10px;line-height:1.6;}
+  footer .foot-brand{color:#fff;font-weight:700;font-size:15px;margin-bottom:14px;font-family:Georgia,serif;}
+
+  /* FLOATING WHATSAPP */
+  .floating-whatsapp{
+    position:fixed;right:20px;bottom:20px;
+    width:60px;height:60px;border-radius:50%;
+    background:var(--wa);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;box-shadow:0 10px 26px rgba(0,0,0,.25);
+    z-index:999;transition:.2s;
+  }
+  .floating-whatsapp:hover{transform:scale(1.07);}
+
+  /* RESPONSIVE */
+  @media (max-width:960px){
+    .hero-inner{grid-template-columns:1fr;}
+    .service-grid, .steps, .test-grid, .disc-grid{grid-template-columns:1fr 1fr;}
+    nav{display:none;}
+  }
+
+  @media (max-width:640px){
+    .header-cta{display:none;}
+    .hero{padding:46px 0 44px;}
+    .services, .how, .testimonials, .disclosures, .cta{padding:56px 0;}
+    .service-grid, .steps, .test-grid, .disc-grid{grid-template-columns:1fr;}
+    .hero p{max-width:100%;}
+    .hero-card{padding:26px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <div class="brand">Central de Crédito <span>·</span> Ana Caroline</div>
+    <nav>
+      <a href="#fgts">FGTS</a>
+      <a href="#clt">CLT</a>
+      <a href="#luz">Conta de luz</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="header-cta" href="https://wa.me/5517981225224?text=Ol%C3%A1%2C%20Ana%20Caroline!%20Vim%20pelo%20site%20e%20gostaria%20de%20simular%20um%20cr%C3%A9dito." target="_blank" rel="noopener noreferrer">
+      Falar no WhatsApp
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Simulação gratuita pelo WhatsApp</div>
+      <h1>Crédito rápido, <em>explicado</em> antes de você assinar.</h1>
+      <p>Fale com a Ana Caroline e simule antecipação do FGTS, consignado CLT ou crédito com base na conta de luz — sem compromisso, com as condições apresentadas com clareza.</p>
+      <a class="btn" href="https://wa.me/5517981225224?text=Ol%C3%A1%2C%20Ana%20Caroline!%20Vim%20pelo%20site%20e%20gostaria%20de%20simular%20um%20cr%C3%A9dito." target="_blank" rel="noopener noreferrer">
+        💬 Simular agora no WhatsApp
+      </a>
+      <div class="hero-note">Atendimento humano · resposta rápida · sem custo para simular</div>
+    </div>
+
+    <div class="hero-card">
+      <h3>O que atendemos</h3>
+      <div class="service-mini">
+        <b>Antecipação FGTS</b>
+        <span>Saque-aniversário</span>
+      </div>
+      <div class="service-mini">
+        <b>Consignado CLT</b>
+        <span>Desconto em folha</span>
+      </div>
+      <div class="service-mini">
+        <b>Crédito conta de luz</b>
+        <span>Histórico de pagamento</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Nossas modalidades</div>
+      <h2>Três formas de crédito, uma conversa só</h2>
+      <p>Cada modalidade tem regras próprias. A Ana Caroline explica qual se aplica ao seu caso antes de qualquer contratação.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service-card" id="fgts">
+        <div class="service-tag">Modalidade 01</div>
+        <h3>Antecipação do FGTS</h3>
+        <p>Antecipe parte dos valores futuros do saque-aniversário do seu FGTS junto a uma instituição autorizada pelo Banco Central. Reduz os saques dos próximos anos.</p>
+        <a class="btn" href="https://wa.me/5517981225224?text=Ol%C3%A1%2C%20Ana%20Caroline!%20Quero%20simular%20a%20antecipa%C3%A7%C3%A3o%20do%20FGTS." target="_blank" rel="noopener noreferrer">Simular FGTS</a>
+      </div>
+
+      <div class="service-card" id="clt">
+        <div class="service-tag">Modalidade 02</div>
+        <h3>Consignado CLT</h3>
+        <p>Crédito com desconto direto em folha de pagamento para trabalhadores com carteira assinada, via cadastro no eSocial. Taxas geralmente menores que o crédito pessoal comum.</p>
+        <a class="btn" href="https://wa.me/5517981225224?text=Ol%C3%A1%2C%20Ana%20Caroline!%20Quero%20simular%20o%20consignado%20CLT." target="_blank" rel="noopener noreferrer">Simular CLT</a>
+      </div>
+
+      <div class="service-card" id="luz">
+        <div class="service-tag">Modalidade 03</div>
+        <h3>Crédito conta de luz</h3>
+        <p>Linha de crédito que usa seu histórico de pagamento de energia elétrica como referência de análise. Indicado para quem não tem outras garantias disponíveis.</p>
+        <a class="btn" href="https://wa.me/5517981225224?text=Ol%C3%A1%2C%20Ana%20Caroline!%20Quero%20simular%20o%20cr%C3%A9dito%20com%20base%20na%20conta%20de%20luz." target="_blank" rel="noopener noreferrer">Simular conta de luz</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Como funciona</div>
+      <h2>Do primeiro "oi" ao dinheiro na conta</h2>
+      <p>Três passos, sem letras miúdas escondidas.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Passo 1</div>
+        <h4>Você escolhe a modalidade</h4>
+        <p>Clique no botão do serviço que faz sentido para o seu caso, ou fale direto com a Ana Caroline se tiver dúvida.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Passo 2</div>
+        <h4>Simulação e análise</h4>
+        <p>Você recebe o valor, as taxas e o prazo antes de decidir qualquer coisa. Nada é assinado sem você ver as condições.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Passo 3</div>
+        <h4>Contrato e liberação</h4>
+        <p>Se aprovar, a assinatura é feita digitalmente e o valor é liberado pela instituição responsável.</p>
+      </div>
+    </div>
+
+    <div class="how-cta">
+      <a class="btn btn-outline" style="border-color:#fff;color:#fff;" href="https://wa.me/5517981225224?text=Ol%C3%A1%2C%20Ana%20Caroline!%20Vim%20pelo%20site%20e%20gostaria%20de%20simular%20um%20cr%C3%A9dito." target="_blank" rel="noopener noreferrer">Quero falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Quem já simulou</div>
+      <h2>Atendimento direto, sem enrolação</h2>
+    </div>
+
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Explicaram as taxas antes de eu decidir qualquer coisa. Simulei pelo FGTS e fechei sabendo exatamente quanto ia pagar."</p>
+        <div class="test-client">Cliente atendido em 2026</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Consegui o consignado CLT direto pelo WhatsApp, sem precisar ir a agência nenhuma."</p>
+        <div class="test-client">Cliente atendido em 2026</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Fiquei em dúvida entre as opções e a Ana Caroline me ajudou a entender qual fazia mais sentido pra mim."</p>
+        <div class="test-client">Cliente atendido em 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLOSURES -->
+<section class="disclosures" id="duvidas">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Transparência</div>
+      <h2>O que você precisa saber antes de contratar</h2>
+    </div>
+    <div class="disc-grid">
+      <div class="disc-card">
+        <strong>Antecipação FGTS</strong>
+        Modalidade de crédito com juros e IOF. Reduz ou zera os saques-aniversário dos próximos anos. Oferecida por instituição autorizada pelo Banco Central.
+      </div>
+      <div class="disc-card">
+        <strong>Consignado CLT</strong>
+        Desconto direto em folha de pagamento, sujeito a limite legal de comprometimento de renda e à análise de crédito. Regulamentado via eSocial.
+      </div>
+      <div class="disc-card">
+        <strong>Crédito conta de luz</strong>
+        Sujeito a análise de crédito e taxas próprias, que variam conforme a instituição. Condições confirmadas na simulação individual.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2>Fale agora com a Ana Caroline</h2>
+    <p>Simulação gratuita e sem compromisso. Você decide depois de ver as condições.</p>
+    <a class="btn" href="https://wa.me/5517981225224?text=Ol%C3%A1%2C%20Ana%20Caroline!%20Vim%20pelo%20site%20e%20gostaria%20de%20simular%20um%20cr%C3%A9dito." target="_blank" rel="noopener noreferrer">
+      💬 Chamar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">Central de Crédito</div>
+    <p>Atendimento relacionado a antecipação do FGTS, crédito consignado CLT e crédito com base na conta de luz. Condições, taxas e disponibilidade dependem de análise de crédito e das regras vigentes de cada instituição financeira parceira.</p>
+    <p>Seus dados são tratados com privacidade, conforme a LGPD.</p>
+  </div>
+</footer>
+
+<a class="floating-whatsapp" href="https://wa.me/5517981225224?text=Ol%C3%A1%2C%20Ana%20Caroline!%20Vim%20pelo%20site%20e%20gostaria%20de%20simular%20um%20cr%C3%A9dito." target="_blank" rel="noopener noreferrer" aria-label="Falar com Ana Caroline pelo WhatsApp">💬</a>
+
+</body>
+</html>
